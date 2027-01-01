@@ -6,11 +6,22 @@
     android:minHeight="@dimen/toolbar_height"
     android:orientation="horizontal">
 
+    <!-- 所有页面左上角的主题 Logo -->
+    <ImageView
+        android:id="@+id/activity_bar_logo_view"
+        android:layout_width="36dp"
+        android:layout_height="36dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="4dp"
+        android:contentDescription="@string/application_name"
+        android:src="@drawable/ic_xiaoyi_mark" />
+
     <ImageView
         android:id="@+id/activity_bar_close_view"
         android:layout_width="@dimen/item_header_component_size"
         android:layout_height="@dimen/item_header_component_size"
-        android:layout_marginHorizontal="@dimen/item_header_margin"
+        android:layout_marginStart="2dp"
+        android:layout_marginEnd="2dp"
         android:background="?attr/selectableItemBackgroundBorderless"
         android:clickable="true"
         android:contentDescription="@string/close"
@@ -23,6 +34,9 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:ellipsize="end"
+        android:includeFontPadding="false"
+        android:letterSpacing="0.01"
         android:maxLines="1"
+        android:paddingEnd="6dp"
         android:textAppearance="@style/TextAppearance.MaterialComponents.Headline6" />
 </LinearLayout>

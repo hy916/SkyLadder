@@ -11,6 +11,9 @@ import com.github.kr328.clash.design.R
 import com.github.kr328.clash.design.databinding.ComponentActionLabelBinding
 import com.github.kr328.clash.design.util.layoutInflater
 
+/**
+ * 液态玻璃设置行（设置页分类入口、属性编辑页等）。
+ */
 class ActionLabel @JvmOverloads constructor(
     context: Context,
     attributeSet: AttributeSet? = null,
@@ -20,10 +23,13 @@ class ActionLabel @JvmOverloads constructor(
     private val binding = ComponentActionLabelBinding
         .inflate(context.layoutInflater, this, true)
 
+    private var iconDrawable: Drawable? = null
+
     var icon: Drawable?
         get() = binding.iconView.background
         set(value) {
-            binding.iconView.background = value
+            iconDrawable = value
+            binding.iconView.background = value?.tintLiquid(LiquidPalette.accentFor(context))
         }
 
     var text: CharSequence?
@@ -44,6 +50,13 @@ class ActionLabel @JvmOverloads constructor(
     }
 
     init {
+        background = null
+        binding.root.background = context.liquidRippleDrawable(radiusDp = 18f, intensity = 1.0f)
+        binding.root.isClickable = true
+        binding.root.isFocusable = true
+        binding.textView.setTextColor(LiquidPalette.primaryText(context))
+        binding.subtextView.setTextColor(LiquidPalette.secondaryText(context))
+
         context.theme.obtainStyledAttributes(
             attributeSet,
             R.styleable.ActionLabel,
@@ -58,5 +71,10 @@ class ActionLabel @JvmOverloads constructor(
                 recycle()
             }
         }
+    }
+
+    override fun onAttachedToWindow() {
+        super.onAttachedToWindow()
+        ensureGlassRowMargins(8f, 4f)
     }
 }

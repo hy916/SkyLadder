@@ -40,6 +40,7 @@
         <ScrollView
             android:layout_width="match_parent"
             android:layout_height="match_parent"
+            android:clipToPadding="false"
             android:scrollbars="none">
 
             <LinearLayout
@@ -52,45 +53,47 @@
                 android:paddingTop="@{self.surface.insets.top}"
                 android:paddingBottom="@{self.surface.insets.bottom}">
 
+                <!-- 首页主题 Logo（小忆云梯品牌词标）与副标语 -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:gravity="center_vertical"
-                    android:minHeight="@dimen/main_top_banner_height"
-                    android:orientation="horizontal">
+                    android:layout_marginTop="14dp"
+                    android:layout_marginBottom="8dp"
+                    android:orientation="vertical">
 
-                    <FrameLayout
-                        android:layout_width="@dimen/large_item_header_layout_size"
-                        android:layout_height="@dimen/large_item_header_layout_size">
-
-                        <View
-                            android:layout_width="@dimen/main_logo_size"
-                            android:layout_height="@dimen/main_logo_size"
-                            android:layout_gravity="center"
-                            android:background="@drawable/ic_clash" />
-                    </FrameLayout>
+                    <ImageView
+                        android:id="@+id/brand_logo"
+                        android:layout_width="wrap_content"
+                        android:layout_height="48dp"
+                        android:layout_marginStart="2dp"
+                        android:adjustViewBounds="true"
+                        android:contentDescription="@string/application_name"
+                        android:scaleType="fitStart"
+                        android:src="@drawable/ic_xiaoyi_logo" />
 
                     <TextView
+                        android:id="@+id/brand_slogan"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="@string/application_name"
-                        android:textAppearance="@style/TextAppearance.MaterialComponents.Headline6" />
+                        android:layout_marginStart="4dp"
+                        android:layout_marginTop="2dp"
+                        android:alpha="0.82"
+                        android:includeFontPadding="false"
+                        android:letterSpacing="0.04"
+                        android:text="@string/brand_slogan"
+                        android:textColor="?android:attr/textColorSecondary"
+                        android:textSize="12.5sp" />
                 </LinearLayout>
 
-                <com.github.kr328.clash.design.view.LargeActionCard
+                <!-- 灵动岛状态胶囊：点按展开成玻璃面板，圆钮启动/停止/打开代理 -->
+                <com.github.kr328.clash.design.view.LiquidIslandStatusCard
+                    android:id="@+id/status_island"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginVertical="@dimen/main_card_margin_vertical"
-                    android:onClick="@{() -> self.request(Request.ToggleStatus)}"
-                    android:theme="@style/AppThemeDark"
-                    app:cardBackgroundColor="@{clashRunning ? colorClashStarted : colorClashStopped}"
-                    app:icon="@{clashRunning ? @drawable/ic_outline_check_circle : @drawable/ic_outline_not_interested}"
-                    app:subtext="@{clashRunning ? @string/format_traffic_forwarded(forwarded) : @string/tap_to_start}"
-                    app:text="@{clashRunning ? @string/running : @string/stopped}">
-                    <requestFocus />
-                </com.github.kr328.clash.design.view.LargeActionCard>
+                    android:layout_marginBottom="6dp" />
 
                 <com.github.kr328.clash.design.view.LargeActionCard
+                    android:id="@+id/proxy_card"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginVertical="@dimen/main_card_margin_vertical"
@@ -101,6 +104,7 @@
                     app:text="@string/proxy" />
 
                 <com.github.kr328.clash.design.view.LargeActionCard
+                    android:id="@+id/profiles_card"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginVertical="@dimen/main_card_margin_vertical"
@@ -111,7 +115,7 @@
 
                 <com.github.kr328.clash.design.view.LargeActionLabel
                     android:layout_width="match_parent"
-                    android:layout_height="match_parent"
+                    android:layout_height="wrap_content"
                     android:layout_marginVertical="@dimen/main_label_margin_vertical"
                     android:onClick="@{() -> self.request(Request.OpenProviders)}"
                     android:visibility="@{clashRunning &amp;&amp; hasProviders ? View.VISIBLE : View.GONE}"
@@ -149,7 +153,17 @@
                     android:onClick="@{() -> self.request(Request.OpenAbout)}"
                     app:icon="@drawable/ic_baseline_info"
                     app:text="@string/about" />
+
+                <Space
+                    android:layout_width="match_parent"
+                    android:layout_height="98dp" />
             </LinearLayout>
         </ScrollView>
+
+        <com.github.kr328.clash.design.view.LiquidGlassBottomNav
+            android:id="@+id/bottom_nav"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom" />
     </androidx.coordinatorlayout.widget.CoordinatorLayout>
 </layout>

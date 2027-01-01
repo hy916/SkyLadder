@@ -18,7 +18,6 @@ import com.github.kr328.clash.design.util.applyFrom
 import com.github.kr328.clash.design.util.layoutInflater
 import com.github.kr328.clash.design.util.resolveThemedColor
 import com.github.kr328.clash.design.util.root
-import com.google.android.material.tabs.TabLayoutMediator
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
@@ -134,15 +133,21 @@ class ProxyDesign(
 
                     override fun onPageSelected(position: Int) {
                         uiStore.proxyLastGroup = groupNames[position]
+                        binding.tabLayoutView.select(position, animate = true)
                     }
                 })
             }
 
-            TabLayoutMediator(binding.tabLayoutView, binding.pagesView) { tab, index ->
-                tab.text = groupNames[index]
-            }.attach()
+            // 液态玻璃镜片标签栏：拖动/轻点标签切换分组，镜片内文字放大变金色
+            binding.tabLayoutView.setTitles(groupNames)
+            binding.tabLayoutView.setOnTabSelectedListener { index ->
+                if (binding.pagesView.currentItem != index) {
+                    binding.pagesView.setCurrentItem(index, true)
+                }
+            }
 
-            val initialPosition = groupNames.indexOf(uiStore.proxyLastGroup)
+            val initialPosition = groupNames.indexOf(uiStore.proxyLastGroup).coerceAtLeast(0)
+            binding.tabLayoutView.select(initialPosition, animate = false)
 
             binding.pagesView.post {
                 if (initialPosition > 0)

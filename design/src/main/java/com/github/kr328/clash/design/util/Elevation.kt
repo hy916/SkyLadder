@@ -1,59 +1,36 @@
 package com.github.kr328.clash.design.util
 
-import android.animation.ValueAnimator
 import androidx.recyclerview.widget.RecyclerView
-import com.github.kr328.clash.design.R
 import com.github.kr328.clash.design.view.ActivityBarLayout
 import com.github.kr328.clash.design.view.ObservableScrollView
 
-private class AppBarElevationController(
+/**
+ * 滚动联动顶栏：页面滚动后顶栏玻璃胶囊自动收窄下沉（类似浏览器悬浮地址栏收起）。
+ */
+private class AppBarCondenseController(
     private val activityBar: ActivityBarLayout
 ) {
-    private var animator: ValueAnimator? = null
-
-    var elevated: Boolean = false
+    var condensed: Boolean
+        get() = activityBar.condensed
         set(value) {
-            if (field == value)
-                return
-
-            field = value
-
-            animator?.end()
-
-            animator = if (value) {
-                ValueAnimator.ofFloat(
-                    activityBar.elevation,
-                    activityBar.context.getPixels(R.dimen.toolbar_elevation).toFloat()
-                )
-            } else {
-                ValueAnimator.ofFloat(
-                    activityBar.elevation,
-                    0f
-                )
-            }.apply {
-                addUpdateListener {
-                    activityBar.elevation = it.animatedValue as Float
-                }
-
-                start()
-            }
+            activityBar.condensed = value
         }
 }
 
 fun RecyclerView.bindAppBarElevation(activityBar: ActivityBarLayout) {
     addOnScrollListener(object : RecyclerView.OnScrollListener() {
-        private val controller = AppBarElevationController(activityBar)
+        private val controller = AppBarCondenseController(activityBar)
 
         override fun onScrolled(recyclerView: RecyclerView, dx: Int, dy: Int) {
-            controller.elevated = !recyclerView.isTop
+            controller.condensed = !recyclerView.isTop
         }
     })
 }
 
 fun ObservableScrollView.bindAppBarElevation(activityBar: ActivityBarLayout) {
-    val controller = AppBarElevationController(activityBar)
+    val controller = AppBarCondenseController(activityBar)
 
     addOnScrollChangedListener { view, _, _, _, _ ->
-        controller.elevated = !view.isTop
+        controller.condensed = !view.isTop
     }
 }

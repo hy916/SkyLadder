@@ -15,6 +15,7 @@
 
         <item name="colorPrimary">@color/color_clash_light</item>
         <item name="colorOnPrimary">@android:color/white</item>
+        <item name="colorSurface">@color/color_light_surface</item>
         <item name="colorControlNormal">@android:color/black</item>
         <item name="colorClashStopped">@color/color_light_clash_stopped</item>
         <item name="colorControlDisabled">@color/color_light_control_disabled</item>
@@ -24,7 +25,7 @@
         <item name="colorOnSecondary">?attr/colorOnPrimary</item>
         <item name="colorControlActivated">?attr/colorPrimary</item>
         <item name="android:textColor">?attr/colorControlNormal</item>
-        <item name="android:windowBackground">@color/color_light_background</item>
+        <item name="android:windowBackground">@drawable/liquid_wallpaper_light</item>
     </style>
 
     <style name="AppFullScreenDialogDarkBase" parent="Theme.MaterialComponents.Dialog">
@@ -40,7 +41,7 @@
         <item name="colorOnPrimary">@android:color/white</item>
         <item name="colorSurface">@color/color_dark_surface</item>
         <item name="colorControlDisabled">@color/color_dark_control_disabled</item>
-        <item name="android:windowBackground">@color/color_dark_background</item>
+        <item name="android:windowBackground">@drawable/liquid_wallpaper_dark</item>
 
         <item name="colorPrimaryDark">?attr/colorPrimary</item>
         <item name="colorSecondary">?attr/colorPrimary</item>
@@ -68,6 +69,7 @@
 
         <item name="colorPrimary">@color/color_clash_light</item>
         <item name="colorOnPrimary">@android:color/white</item>
+        <item name="colorSurface">@color/color_light_surface</item>
         <item name="colorControlNormal">@android:color/black</item>
         <item name="colorClashStopped">@color/color_light_clash_stopped</item>
         <item name="colorControlDisabled">@color/color_light_control_disabled</item>
@@ -79,6 +81,7 @@
         <item name="android:textColor">?attr/colorControlNormal</item>
 
         <item name="bottomSheetStyle">@style/AppBottomSheetStyle</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
     </style>
 
     <style name="AppBottomSheetDialogDarkBase" parent="Theme.MaterialComponents.BottomSheetDialog">
@@ -100,6 +103,7 @@
         <item name="android:textColor">?attr/colorControlNormal</item>
 
         <item name="bottomSheetStyle">@style/AppBottomSheetStyle</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
     </style>
 
     <style name="AppBottomSheetDialogLight" parent="AppBottomSheetDialogLightBase">
@@ -113,12 +117,13 @@
     </style>
 
     <style name="AppThemeLightBase" parent="Theme.MaterialComponents.Light.NoActionBar">
-        <item name="android:windowBackground">@color/color_light_background</item>
+        <item name="android:windowBackground">@drawable/liquid_wallpaper_light</item>
         <item name="android:ambientShadowAlpha">0.08</item>
         <item name="android:spotShadowAlpha">0.08</item>
 
         <item name="colorPrimary">@color/color_clash_light</item>
         <item name="colorOnPrimary">@android:color/white</item>
+        <item name="colorSurface">@color/color_light_surface</item>
         <item name="colorControlNormal">@android:color/black</item>
         <item name="colorClashStopped">@color/color_light_clash_stopped</item>
         <item name="colorControlDisabled">@color/color_light_control_disabled</item>
@@ -135,7 +140,7 @@
     </style>
 
     <style name="AppThemeDarkBase" parent="Theme.MaterialComponents.NoActionBar">
-        <item name="android:windowBackground">@color/color_dark_background</item>
+        <item name="android:windowBackground">@drawable/liquid_wallpaper_dark</item>
         <item name="android:ambientShadowAlpha">0.08</item>
         <item name="android:spotShadowAlpha">0.08</item>
 

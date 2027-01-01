@@ -10,9 +10,10 @@ import androidx.annotation.StyleRes
 import com.github.kr328.clash.design.R
 import com.github.kr328.clash.design.databinding.ComponentLargeActionLabelBinding
 import com.github.kr328.clash.design.util.layoutInflater
-import com.github.kr328.clash.design.util.resolveClickableAttrs
-import com.github.kr328.clash.design.util.selectableItemBackground
 
+/**
+ * 液态玻璃列表行（首页的 节点 / 日志 / 设置 / 帮助 / 关于 以及弹窗菜单项）。
+ */
 class LargeActionLabel @JvmOverloads constructor(
     context: Context,
     attributeSet: AttributeSet? = null,
@@ -22,16 +23,20 @@ class LargeActionLabel @JvmOverloads constructor(
     private val binding = ComponentLargeActionLabelBinding
         .inflate(context.layoutInflater, this, true)
 
+    private var iconDrawable: Drawable? = null
+
     var icon: Drawable?
         get() = binding.iconView.background
         set(value) {
-            binding.iconView.background = value
+            iconDrawable = value
+            binding.iconView.background = value?.tintLiquid(LiquidPalette.accentFor(context))
         }
 
     var text: CharSequence?
         get() = binding.textView.text
         set(value) {
             binding.textView.text = value
+            binding.textView.visibility = if (value == null) View.GONE else View.VISIBLE
         }
 
     var subtext: CharSequence?
@@ -47,15 +52,13 @@ class LargeActionLabel @JvmOverloads constructor(
         }
 
     init {
-        context.resolveClickableAttrs(
-            attributeSet,
-            defStyleAttr,
-            defStyleRes
-        ) {
-            isFocusable = focusable(true)
-            isClickable = clickable(true)
-            background = background() ?: context.selectableItemBackground
-        }
+        isFocusable = true
+        isClickable = true
+        background = context.liquidRippleDrawable(radiusDp = 18f, intensity = 1.0f)
+        foreground = null
+
+        binding.textView.setTextColor(LiquidPalette.primaryText(context))
+        binding.subtextView.setTextColor(LiquidPalette.secondaryText(context))
 
         context.theme.obtainStyledAttributes(
             attributeSet,
@@ -71,5 +74,10 @@ class LargeActionLabel @JvmOverloads constructor(
                 recycle()
             }
         }
+    }
+
+    override fun onAttachedToWindow() {
+        super.onAttachedToWindow()
+        ensureGlassRowMargins(8f, 4f)
     }
 }

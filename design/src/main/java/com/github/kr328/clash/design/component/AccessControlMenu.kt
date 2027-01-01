@@ -1,32 +1,56 @@
 package com.github.kr328.clash.design.component
 
 import android.content.Context
-import android.view.MenuItem
 import android.view.View
-import androidx.appcompat.widget.PopupMenu
 import com.github.kr328.clash.design.AccessControlDesign.Request
 import com.github.kr328.clash.design.R
 import com.github.kr328.clash.design.model.AppInfoSort
 import com.github.kr328.clash.design.store.UiStore
+import com.github.kr328.clash.design.view.LiquidGlassMenu
+import com.github.kr328.clash.design.view.LiquidMenuItem
 import kotlinx.coroutines.channels.Channel
 
+/**
+ * 访问控制页更多菜单：液态玻璃选择弹窗。
+ */
 class AccessControlMenu(
-    context: Context,
-    menuView: View,
+    private val context: Context,
+    private val menuView: View,
     private val uiStore: UiStore,
     private val requests: Channel<Request>,
-) : PopupMenu.OnMenuItemClickListener {
-    private val menu = PopupMenu(context, menuView)
+) {
+    private val liquidMenu = LiquidGlassMenu(context)
 
     fun show() {
-        menu.show()
+        val sortId = when (uiStore.accessControlSort) {
+            AppInfoSort.Label -> R.id.name
+            AppInfoSort.PackageName -> R.id.package_name
+            AppInfoSort.InstallTime -> R.id.install_time
+            AppInfoSort.UpdateTime -> R.id.update_time
+        }
+
+        val items = listOf(
+            LiquidMenuItem(R.id.select_all, context.getString(R.string.select_all)),
+            LiquidMenuItem(R.id.select_none, context.getString(R.string.select_none)),
+            LiquidMenuItem(R.id.select_invert, context.getString(R.string.select_invert)),
+            LiquidMenuItem(0, context.getString(R.string.filter), header = true),
+            LiquidMenuItem(R.id.system_apps, context.getString(R.string.system_apps), checkable = true, checked = !uiStore.accessControlSystemApp),
+            LiquidMenuItem(0, context.getString(R.string.sort), header = true),
+            LiquidMenuItem(R.id.name, context.getString(R.string.name), checkable = true, checked = sortId == R.id.name),
+            LiquidMenuItem(R.id.package_name, context.getString(R.string.package_name), checkable = true, checked = sortId == R.id.package_name),
+            LiquidMenuItem(R.id.install_time, context.getString(R.string.install_time), checkable = true, checked = sortId == R.id.install_time),
+            LiquidMenuItem(R.id.update_time, context.getString(R.string.update_time), checkable = true, checked = sortId == R.id.update_time),
+            LiquidMenuItem(R.id.reverse, context.getString(R.string.reverse), checkable = true, checked = uiStore.accessControlReverse),
+            LiquidMenuItem(0, context.getString(R.string.external), header = true),
+            LiquidMenuItem(R.id.import_from_clipboard, context.getString(R.string.import_from_clipboard)),
+            LiquidMenuItem(R.id.export_to_clipboard, context.getString(R.string.export_to_clipboard)),
+        )
+
+        liquidMenu.show(menuView, items) { onItemSelected(it.id) }
     }
 
-    override fun onMenuItemClick(item: MenuItem): Boolean {
-        if (item.isCheckable)
-            item.isChecked = !item.isChecked
-
-        when (item.itemId) {
+    private fun onItemSelected(id: Int) {
+        when (id) {
             R.id.select_all ->
                 requests.trySend(Request.SelectAll)
             R.id.select_none ->
@@ -34,7 +58,7 @@ class AccessControlMenu(
             R.id.select_invert ->
                 requests.trySend(Request.SelectInvert)
             R.id.system_apps -> {
-                uiStore.accessControlSystemApp = !item.isChecked
+                uiStore.accessControlSystemApp = !uiStore.accessControlSystemApp
 
                 requests.trySend(Request.ReloadApps)
             }
@@ -59,7 +83,7 @@ class AccessControlMenu(
                 requests.trySend(Request.ReloadApps)
             }
             R.id.reverse -> {
-                uiStore.accessControlReverse = item.isChecked
+                uiStore.accessControlReverse = !uiStore.accessControlReverse
 
                 requests.trySend(Request.ReloadApps)
             }
@@ -69,29 +93,6 @@ class AccessControlMenu(
             R.id.export_to_clipboard -> {
                 requests.trySend(Request.Export)
             }
-            else -> return false
         }
-
-        return true
-    }
-
-    init {
-        menu.menuInflater.inflate(R.menu.menu_access_control, menu.menu)
-
-        when (uiStore.accessControlSort) {
-            AppInfoSort.Label ->
-                menu.menu.findItem(R.id.name).isChecked = true
-            AppInfoSort.PackageName ->
-                menu.menu.findItem(R.id.package_name).isChecked = true
-            AppInfoSort.InstallTime ->
-                menu.menu.findItem(R.id.install_time).isChecked = true
-            AppInfoSort.UpdateTime ->
-                menu.menu.findItem(R.id.update_time).isChecked = true
-        }
-
-        menu.menu.findItem(R.id.system_apps).isChecked = !uiStore.accessControlSystemApp
-        menu.menu.findItem(R.id.reverse).isChecked = uiStore.accessControlReverse
-
-        menu.setOnMenuItemClickListener(this)
     }
 }

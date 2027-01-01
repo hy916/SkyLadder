@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="135"
+                android:startColor="#FFF8F2E8"
+                android:centerColor="#FFF0E9DE"
+                android:endColor="#FFE8EEF6"
+                android:type="linear" />
+        </shape>
+    </item>
+    <!-- 右上：天空蓝 -->
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:type="radial"
+                android:centerX="0.88"
+                android:centerY="0.06"
+                android:gradientRadius="80%p"
+                android:startColor="#B3C2E4FF"
+                android:endColor="#00C2E4FF" />
+        </shape>
+    </item>
+    <!-- 左下：暖杏色 -->
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:type="radial"
+                android:centerX="0.06"
+                android:centerY="0.94"
+                android:gradientRadius="82%p"
+                android:startColor="#99FFDCB8"
+                android:endColor="#00FFDCB8" />
+        </shape>
+    </item>
+    <!-- 中部：薄荷青 -->
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:type="radial"
+                android:centerX="0.7"
+                android:centerY="0.72"
+                android:gradientRadius="60%p"
+                android:startColor="#66CFF3EA"
+                android:endColor="#00CFF3EA" />
+        </shape>
+    </item>
+</layer-list>

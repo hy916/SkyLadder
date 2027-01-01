@@ -83,16 +83,19 @@ fun PreferenceScreen.switch(
         binding.switchView.apply {
             isChecked = initialValue
 
-            binding.root.setOnClickListener {
-                isChecked = !isChecked
-
+            // 液态玻璃开关：无论是点整行还是直接在开关上点按/拖动，最终都通过 isChecked 变化落盘
+            setOnCheckedChangeListener { _, checked ->
                 this@switch.launch(Dispatchers.Main) {
                     withContext(Dispatchers.IO) {
-                        value.set(isChecked)
+                        value.set(checked)
                     }
 
                     impl.listener?.onChanged()
                 }
+            }
+
+            binding.root.setOnClickListener {
+                toggle()
             }
         }
     }

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="135"
+                android:startColor="#FF0B2435"
+                android:centerColor="#FF071522"
+                android:endColor="#FF030A12"
+                android:type="linear" />
+        </shape>
+    </item>
+    <!-- 右上：青绿光晕 -->
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:type="radial"
+                android:centerX="0.86"
+                android:centerY="0.08"
+                android:gradientRadius="78%p"
+                android:startColor="#B80E8A98"
+                android:endColor="#000E8A98" />
+        </shape>
+    </item>
+    <!-- 左下：品牌蓝光晕 -->
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:type="radial"
+                android:centerX="0.05"
+                android:centerY="0.92"
+                android:gradientRadius="88%p"
+                android:startColor="#A62B5CD6"
+                android:endColor="#002B5CD6" />
+        </shape>
+    </item>
+    <!-- 右下：一点暖金，呼应 Logo 里的暖色 -->
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:type="radial"
+                android:centerX="0.92"
+                android:centerY="0.96"
+                android:gradientRadius="58%p"
+                android:startColor="#66C0703C"
+                android:endColor="#00C0703C" />
+        </shape>
+    </item>
+</layer-list>
